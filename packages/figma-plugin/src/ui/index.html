@@ -1,0 +1,83 @@
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 12px;
+    font: 11px/1.45 Inter, -apple-system, "Segoe UI", sans-serif;
+    color: var(--figma-color-text, #333);
+    background: var(--figma-color-bg, #fff);
+  }
+  h1 { font-size: 11px; font-weight: 600; margin: 0 0 8px; letter-spacing: .01em; }
+  .status {
+    padding: 7px 9px; border-radius: 5px; margin-bottom: 10px;
+    font-weight: 500; border: 1px solid transparent;
+  }
+  .status.ok   { background: rgba( 20,160, 90,.12); border-color: rgba( 20,160, 90,.35); }
+  .status.warn { background: rgba(220,150, 20,.12); border-color: rgba(220,150, 20,.35); }
+  .status.bad  { background: rgba(210, 60, 60,.12); border-color: rgba(210, 60, 60,.35); }
+  .status.idle { background: var(--figma-color-bg-secondary, #f5f5f5); }
+
+  .sel {
+    padding: 7px 9px; border-radius: 5px; margin-bottom: 10px;
+    background: var(--figma-color-bg-secondary, #f5f5f5);
+    color: var(--figma-color-text-secondary, #888);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .sel.ok { color: var(--figma-color-text, #333); font-weight: 500; }
+
+  button {
+    width: 100%; padding: 8px 10px; border-radius: 5px; border: none;
+    background: var(--figma-color-bg-brand, #0d99ff); color: #fff;
+    font: inherit; font-weight: 600; cursor: pointer;
+  }
+  button:disabled { background: var(--figma-color-bg-disabled, #e5e5e5);
+                    color: var(--figma-color-text-disabled, #b3b3b3); cursor: default; }
+  button.secondary { background: var(--figma-color-bg-secondary, #f0f0f0);
+                     color: var(--figma-color-text, #333); }
+
+  .panel {
+    display: none; margin-bottom: 10px; padding: 9px;
+    border: 1px solid var(--figma-color-border, #e5e5e5); border-radius: 5px;
+  }
+  .panel p { margin: 0 0 7px; color: var(--figma-color-text-secondary, #777); }
+  .panel .btns { display: flex; gap: 6px; }
+  input {
+    width: 100%; padding: 7px 9px; margin-bottom: 6px; font: inherit;
+    letter-spacing: .28em; text-align: center;
+    border: 1px solid var(--figma-color-border, #ddd); border-radius: 5px;
+    background: var(--figma-color-bg, #fff); color: inherit;
+  }
+
+  #log {
+    margin-top: 10px; padding-top: 8px; max-height: 190px; overflow-y: auto;
+    border-top: 1px solid var(--figma-color-border, #eee);
+    font-size: 10px; color: var(--figma-color-text-secondary, #999);
+  }
+  #log .row { padding: 2px 0; }
+</style>
+
+<h1>Edit in Photoshop</h1>
+
+<div id="status" class="status idle">Connecting…</div>
+<div id="sel" class="sel">Select an image layer</div>
+
+<div id="pair" class="panel">
+  <p>Enter the 6-digit code shown in the bridge console.</p>
+  <input id="code" maxlength="6" inputmode="numeric" placeholder="000000" />
+  <button id="pairBtn" class="secondary">Pair</button>
+</div>
+
+<div id="cropPrompt" class="panel">
+  <p>The image size changed and this fill is cropped. Keeping the crop will shift what's
+     visible.</p>
+  <div class="btns">
+    <button id="resetCrop">Reset crop</button>
+    <button id="keepCrop" class="secondary">Keep crop</button>
+  </div>
+</div>
+
+<button id="edit" disabled>Open in Photoshop</button>
+
+<div id="log"></div>
+
+<script>//__JS__</script>

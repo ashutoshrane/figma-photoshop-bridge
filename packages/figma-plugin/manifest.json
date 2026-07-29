@@ -1,0 +1,23 @@
+{
+  "name": "Edit in Photoshop",
+  "id": "figma-photoshop-bridge-local",
+  "api": "1.0.0",
+  "editorType": ["figma"],
+  "main": "dist/code.js",
+  "ui": "dist/ui.html",
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "http://localhost:8787/",
+      "http://localhost:8787",
+      "ws://localhost:8787/",
+      "ws://localhost:8787"
+    ],
+    "reasoning": "Communicates with a locally-installed helper daemon on the loopback interface that opens the selected image in Adobe Photoshop and returns the edited PNG. No data leaves the user's machine.",
+    "devAllowedDomains": ["http://localhost:8787", "ws://localhost:8787"]
+  },
+  "relaunchButtons": [
+    { "command": "edit", "name": "Edit in Photoshop", "multipleSelection": false }
+  ],
+  "menu": [{ "name": "Edit in Photoshop", "command": "edit" }]
+}

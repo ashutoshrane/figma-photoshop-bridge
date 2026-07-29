@@ -1,0 +1,25 @@
+﻿{
+  "name": "@fpb/bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local daemon bridging Figma image fills to Photoshop for round-trip editing.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "poke": "node src/poke.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ag-psd": "^31.0.2",
+    "chokidar": "^4.0.3",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.5.13",
+    "typescript": "^5.7.2"
+  }
+}
+
